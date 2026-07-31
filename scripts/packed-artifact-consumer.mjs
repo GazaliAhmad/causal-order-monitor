@@ -132,10 +132,13 @@ function isWithin(parentPath, candidatePath) {
 function parsePackOutput(output) {
   const trimmed = output.trim();
   const firstBracket = trimmed.indexOf("[");
-  assert.notEqual(firstBracket, -1, "npm pack --json should return JSON output");
-  const parsed = JSON.parse(trimmed.slice(firstBracket));
-  assert.equal(parsed.length, 1, "npm pack should produce exactly one artifact");
-  return parsed[0];
+  const firstBrace = trimmed.indexOf("{");
+  const jsonOffsets = [firstBracket, firstBrace].filter((offset) => offset >= 0);
+  assert.ok(jsonOffsets.length > 0, "npm pack --json should return JSON output");
+  const parsed = JSON.parse(trimmed.slice(Math.min(...jsonOffsets)));
+  const records = Array.isArray(parsed) ? parsed : Object.values(parsed);
+  assert.equal(records.length, 1, "npm pack should produce exactly one artifact");
+  return records[0];
 }
 
 function createTarball(workspace, suppliedTarball, suppliedPackDestination) {

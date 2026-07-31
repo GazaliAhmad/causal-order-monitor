@@ -1,6 +1,6 @@
 # Roadmap
 
-This file records the published `v0.6.0` repository release and its completed transport `0.2.0` compatibility and acknowledged-delivery qualification while preserving the complete progression through the earlier runtime, stack-integration, and operational releases.
+This file records the published `v0.6.1` npm and repository release, including its additive harness metadata and packed-artifact qualification compatibility, while preserving the completed transport `0.2.0` compatibility and acknowledged-delivery qualification established in `v0.6.0` and the complete progression through earlier runtime, stack-integration, and operational releases.
 
 `@causal-order/monitor` is a deployable recovery envelope around `@causal-order/transport`, `@causal-order/dedupe`, and `causal-order`. It is designed to preserve short-horizon ingress, route safely through degraded conditions, and make replay behavior inspectable for operators and harness tooling.
 
@@ -17,8 +17,9 @@ This file records the published `v0.6.0` repository release and its completed tr
 
 ## Current Release
 
-- Status: `v0.6.0` is the current npm and repository release.
-- The published `v0.6.0` release establishes transport `0.2.0` compatibility and acknowledged-delivery qualification while preserving the public `@causal-order/monitor/transport` subpath.
+- Status: `v0.6.1` is the current npm and repository release.
+- The `v0.6.1` release adds published harness metadata for overlapping transport and downstream outages and keeps packed-artifact qualification compatible with supported `npm pack --json` output shapes.
+- The inherited `v0.6.0` boundary establishes transport `0.2.0` compatibility and acknowledged-delivery qualification while preserving the public `@causal-order/monitor/transport` subpath.
 - The published monitor operates with bounded SQLite buffering, health-aware routing, replay coordination, operator-facing inspection output, JSON config loading, built-in `node:sqlite`, export-contract validation, and fail-fast replay ownership guidance.
 - The `v0.4.0` stack-integration release remains the inherited packed-artifact, peer-matrix, replay, ownership, startup, scheduler, and recovery baseline.
 - The `v0.3.3` compatibility-closure release remains the preserved v0.3.x baseline.
@@ -35,6 +36,7 @@ This file records the published `v0.6.0` repository release and its completed tr
 | `v0.4.0` | Stack integration and correctness invariants |
 | `v0.5.0` | Operational behavior, performance, and soak qualification |
 | `v0.6.0` | Transport `0.2.0` compatibility and acknowledged-delivery qualification |
+| `v0.6.1` | Additive combined-outage harness metadata and npm pack-output compatibility |
 | `v0.7.0` | API and semantic freeze |
 | `v0.8.0` | Platform qualification |
 | `v0.9.0` | Operations and ecosystem readiness |
@@ -502,6 +504,15 @@ Exit criteria:
 - current metadata, documentation, roadmap, changelog, lockfile, and artifact identity agree on `v0.6.0`
 
 Phase 7 is complete and published as `v0.6.0`. The release declares transport `^0.2.0`, qualifies exact transport `0.2.0`, preserves `@causal-order/monitor/transport`, and retains the acknowledged-send stop, peer-matrix, packed-consumer, Node 22, and Node 24 evidence recorded in `VALIDATION.md` and `.local/v0.6.x/0.6.0/`.
+
+### v0.6.1 Maintenance Release
+
+- publish harness metadata for the transport+dedupe, transport+causal-order, and transport+dedupe+causal-order adapter scenarios
+- document disconnect/reconnect, overlapping health-state, routing, recovery-path, and final-drain expectations for those scenarios
+- accept both array-shaped and package-keyed `npm pack --json` output in packed-artifact qualification
+- preserve the `v0.6.0` runtime, peer dependency, public API, schema, and acknowledged-delivery boundaries without a production behavior change
+
+The published `v0.6.1` release is a backward-compatible Phase 7 maintenance release. It extends public testing metadata and release qualification only; API and semantic freeze remains assigned to `v0.7.0`.
 
 ## Phase 8: API and Semantic Freeze (Target: `v0.7.0`)
 
