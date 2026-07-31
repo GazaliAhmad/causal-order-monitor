@@ -2,7 +2,7 @@
 
 Keep accepting events during bounded downstream outages, persist them locally, and replay them through deduplication before causal ordering resumes. `@causal-order/monitor` adds health-aware routing, controlled recovery, and operator visibility to a `causal-order` pipeline.
 
-Published package version: `v0.6.0`
+Published package version: `v0.6.1`
 
 ## Stack Position
 
@@ -30,7 +30,7 @@ npm install @causal-order/monitor causal-order @causal-order/dedupe @causal-orde
 | `@causal-order/dedupe` | `^1.1.1` | Runtime peer and replay path |
 | `causal-order` | `^1.0.0` | Runtime peer |
 
-The basic monitor graph does not depend on `@causal-order/testing`. The downstream testing release is `@causal-order/testing@0.3.1`; its qualification uses transport `0.2.x` and exact published monitor `0.6.0` before testing is released through its own publication process.
+The basic monitor graph does not depend on `@causal-order/testing`. The downstream testing release is `@causal-order/testing@0.3.1`; its qualification uses transport `0.2.x` and exact published monitor `0.6.1` before testing is released through its own publication process.
 
 ## When to Use It
 

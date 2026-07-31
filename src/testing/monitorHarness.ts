@@ -4,6 +4,9 @@ export type MonitorHarnessScenarioId =
   | "monitor-dedupe-outage"
   | "monitor-order-outage"
   | "monitor-dual-outage"
+  | "monitor-transport-dedupe-outage"
+  | "monitor-transport-order-outage"
+  | "monitor-transport-dedupe-order-outage"
   | "monitor-recovery-through-dedupe";
 
 export type MonitorHarnessRuntimeKind =
@@ -119,6 +122,48 @@ export const monitorHarnessScenarios: ReadonlyArray<MonitorHarnessScenarioDefini
         { description: "buffer retention never exceeds the hard 6 hour ceiling" },
         { description: "expired undeliverable rows are visible as dead-letter outcomes" },
         { description: "recovery still returns through dedupe before normal reopen" },
+      ],
+    },
+    {
+      id: "monitor-transport-dedupe-outage",
+      runtimeKinds: ["adapter-runtime"],
+      title: "Overlapping transport and dedupe outage",
+      description:
+        "Disconnects one transport peer while dedupe is unavailable, retaining accepted transport work until reconnect.",
+      expectedArtifacts: monitorHarnessArtifacts,
+      expectedRoutingModes: ["dedupe_bypass_throttled", "normal"],
+      expectations: [
+        { description: "a transport peer disconnects and reconnects inside the scenario window" },
+        { description: "dedupe bypass occurs only during the overlapping outage" },
+        { description: "queued transport work and monitor state drain after recovery" },
+      ],
+    },
+    {
+      id: "monitor-transport-order-outage",
+      runtimeKinds: ["adapter-runtime"],
+      title: "Overlapping transport and causal-order outage",
+      description:
+        "Disconnects one transport peer while causal-order is unavailable and verifies buffered recovery.",
+      expectedArtifacts: monitorHarnessArtifacts,
+      expectedRoutingModes: ["order_buffer_only", "replay_through_dedupe", "normal"],
+      expectations: [
+        { description: "a transport peer disconnects and reconnects inside the scenario window" },
+        { description: "accepted live work buffers while causal-order is offline" },
+        { description: "replay returns through dedupe and drains before normal reopen" },
+      ],
+    },
+    {
+      id: "monitor-transport-dedupe-order-outage",
+      runtimeKinds: ["adapter-runtime"],
+      title: "Overlapping transport, dedupe, and causal-order outage",
+      description:
+        "Disconnects one transport peer while both downstream stages are unavailable.",
+      expectedArtifacts: monitorHarnessArtifacts,
+      expectedRoutingModes: ["full_outage_buffer", "replay_through_dedupe", "normal"],
+      expectations: [
+        { description: "transport and both downstream outages overlap" },
+        { description: "accepted work uses full-outage buffering without bypass" },
+        { description: "transport reconnect and downstream replay fully drain" },
       ],
     },
     {

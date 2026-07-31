@@ -25,7 +25,19 @@ try {
   const packResult = spawnSync(npmCli ? process.execPath : "npm", npmCli ? [npmCli, "pack", "--json", "--dry-run=false", "--pack-destination", artifactDir, "--cache", resolve(root, ".local/npm-cache")] : ["pack", "--dry-run=false"], { cwd: root, encoding: "utf8" });
   if (packResult.error) throw packResult.error;
   if (packResult.status !== 0) throw new Error(`npm pack failed with ${packResult.status}`);
-  const packed = JSON.parse(packResult.stdout.slice(packResult.stdout.indexOf("[")));
+  const trimmedPackOutput = packResult.stdout.trim();
+  const jsonOffsets = [
+    trimmedPackOutput.indexOf("["),
+    trimmedPackOutput.indexOf("{"),
+  ].filter((offset) => offset >= 0);
+  assert.ok(jsonOffsets.length > 0, "npm pack --json should return JSON output");
+  const parsedPackOutput = JSON.parse(
+    trimmedPackOutput.slice(Math.min(...jsonOffsets)),
+  );
+  const packed = Array.isArray(parsedPackOutput)
+    ? parsedPackOutput
+    : Object.values(parsedPackOutput);
+  assert.equal(packed.length, 1, "npm pack should produce one artifact");
   const tarball = join(artifactDir, packed[0].filename);
   const packageJson = {
     name: "monitor-packed-lifecycle-consumer",

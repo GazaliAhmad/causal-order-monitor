@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.1
+
+- Added harness metadata for the published transport+dedupe,
+  transport+causal-order, and transport+dedupe+causal-order adapter scenarios.
+- Documented the required mid-run disconnect/reconnect, overlapping downstream
+  health states, routing evidence, recovery path, and final drain expectations.
+- Kept packed-artifact qualification compatible with both array-shaped and
+  package-keyed `npm pack --json` output.
+
 ## v0.6.0
 
 - changed the supported `@causal-order/transport` peer boundary from `^0.1.2` to `^0.2.0` and added exact transport `0.2.0` as a direct development dependency
