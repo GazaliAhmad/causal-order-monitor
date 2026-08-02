@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.2
+
+- Aligned the package metadata, lockfile, runtime version export, README, changelog, and roadmap on `v0.6.2`.
+- Clarified the current release record and retained the complete history of earlier releases and roadmap phases.
+- Reworded release documentation to describe established boundaries and recorded targets using definitive release-state language.
+
 ## v0.6.1
 
 - Added harness metadata for the published transport+dedupe,
@@ -12,7 +18,7 @@
 ## v0.6.0
 
 - changed the supported `@causal-order/transport` peer boundary from `^0.1.2` to `^0.2.0` and added exact transport `0.2.0` as a direct development dependency
-- removed published testing `0.2.6` from the monitor's basic development and packed-consumer graph because its auto-installed historical monitor peer makes the transport `0.2.0` tree invalid; the planned `@causal-order/testing@0.3.1` publication remains a separate post-publication qualification and release
+- removed published testing `0.2.6` from the monitor's basic development and packed-consumer graph because its auto-installed historical monitor peer makes the transport `0.2.0` tree invalid; the `@causal-order/testing@0.3.1` publication remains a separate post-publication qualification and release
 - preserved the complete public monitor surface, including `@causal-order/monitor/transport` and `TransportMonitorAdapter`, without a production runtime change
 - tightened the export contract to import `@causal-order/monitor/scheduler` directly and verify `MonitorScheduler` on both the root and scheduler subpath surfaces
 - added a deterministic real-transport acknowledged-send stop contract covering bounded unique events, intentional duplicate transmissions, independent transmission IDs, awaited monitor delivery, immediate stop, and zero post-stop callbacks
@@ -68,7 +74,7 @@
 - added a retained v0.3.0 public-contract fixture and expanded compatibility validation across every published runtime namespace, generated declaration literals and operation signatures, public prototypes, configuration, raw/unversioned/versioned snapshots, result shapes, and the complete schema-v2 table/column/index layout
 - added explicit migration guidance from the unversioned BigInt inspection surface to the discriminated JSON-safe v1 operator snapshot while preserving both APIs throughout the v0.3.x compatibility line
 - audited README and operator/persistence runbooks against public v1 fields and stable action/admission meanings, correcting the retry-wait procedure numbering without changing runtime semantics
-- recorded v0.3.3 as the final planned v0.3.x compatibility-closure release; later v0.3.x versions are reserved for unscheduled backward-compatible maintenance
+- recorded v0.3.3 as the designated final v0.3.x compatibility-closure release; later v0.3.x versions are reserved for unscheduled backward-compatible maintenance
 - preserved the complete v0.3.0 contract, v0.3.1/v0.3.2 hardening behavior, SQLite schema version 2, and all inherited recovery invariants without requiring a production-code correction
 
 ## v0.3.2
