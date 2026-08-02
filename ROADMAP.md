@@ -1,6 +1,6 @@
 # Roadmap
 
-This file records the published `v0.6.1` npm and repository release, including its additive harness metadata and packed-artifact qualification compatibility, while preserving the completed transport `0.2.0` compatibility and acknowledged-delivery qualification established in `v0.6.0` and the complete progression through earlier runtime, stack-integration, and operational releases.
+This file records the published `v0.6.2` npm and repository release, including its aligned package identity and release documentation, while preserving the additive harness metadata and packed-artifact qualification compatibility established in `v0.6.1`, the transport `0.2.0` compatibility and acknowledged-delivery qualification established in `v0.6.0`, and the complete progression through earlier runtime, stack-integration, and operational releases.
 
 `@causal-order/monitor` is a deployable recovery envelope around `@causal-order/transport`, `@causal-order/dedupe`, and `causal-order`. It is designed to preserve short-horizon ingress, route safely through degraded conditions, and make replay behavior inspectable for operators and harness tooling.
 
@@ -17,13 +17,14 @@ This file records the published `v0.6.1` npm and repository release, including i
 
 ## Current Release
 
-- Status: `v0.6.1` is the current npm and repository release.
-- The `v0.6.1` release adds published harness metadata for overlapping transport and downstream outages and keeps packed-artifact qualification compatible with supported `npm pack --json` output shapes.
+- Status: `v0.6.2` is the current npm and repository release.
+- The `v0.6.2` release aligns package metadata, the runtime version export, the lockfile, and release documentation while retaining all established runtime and compatibility boundaries.
+- The inherited `v0.6.1` release adds published harness metadata for overlapping transport and downstream outages and keeps packed-artifact qualification compatible with supported `npm pack --json` output shapes.
 - The inherited `v0.6.0` boundary establishes transport `0.2.0` compatibility and acknowledged-delivery qualification while preserving the public `@causal-order/monitor/transport` subpath.
 - The published monitor operates with bounded SQLite buffering, health-aware routing, replay coordination, operator-facing inspection output, JSON config loading, built-in `node:sqlite`, export-contract validation, and fail-fast replay ownership guidance.
 - The `v0.4.0` stack-integration release remains the inherited packed-artifact, peer-matrix, replay, ownership, startup, scheduler, and recovery baseline.
 - The `v0.3.3` compatibility-closure release remains the preserved v0.3.x baseline.
-- The `v0.3.3` release closes the planned v0.3.x line with a retained v0.3.0 public-contract fixture, complete compatibility coverage, and explicit migration guidance for the versioned JSON-safe operator snapshot.
+- The `v0.3.3` release closes the designated v0.3.x line with a retained v0.3.0 public-contract fixture, complete compatibility coverage, and explicit migration guidance for the versioned JSON-safe operator snapshot.
 - Transactional capacity admission, restart-safe logical accounting, bounded lifecycle observation, and retained performance/soak evidence define the published v0.5.0 operational boundary.
 - Stable boundary errors classify shutdown, configured capacity refusal, storage contention/capacity/access/I/O failures, protective refusal, and persisted-but-unobserved adapter completion without weakening SQLite recovery authority.
 - Snapshot generation retains four fixed index-backed reservoir aggregations and SQLite schema version 3 with transactional pending-row and serialized-byte accounting.
@@ -37,6 +38,7 @@ This file records the published `v0.6.1` npm and repository release, including i
 | `v0.5.0` | Operational behavior, performance, and soak qualification |
 | `v0.6.0` | Transport `0.2.0` compatibility and acknowledged-delivery qualification |
 | `v0.6.1` | Additive combined-outage harness metadata and npm pack-output compatibility |
+| `v0.6.2` | Release identity and documentation alignment |
 | `v0.7.0` | API and semantic freeze |
 | `v0.8.0` | Platform qualification |
 | `v0.9.0` | Operations and ecosystem readiness |
@@ -71,9 +73,9 @@ Its role is to:
 
 `@causal-order/monitor` owns its bounded event reservoir and its SQLite implementation, `SQLiteReservoir`. That store is part of monitor's ingress-buffering and replay contract; it is not delegated to or abstracted by `@causal-order/persistence`.
 
-`@causal-order/persistence` may independently provide SQLite as one adapter for persistence-owned concerns such as WALs, checkpoints, and component state. The two packages may therefore both use SQLite, but they own separate data, schemas, lifecycles, and APIs. A persistence SQLite adapter does not absorb the monitor reservoir, and no future consolidation should be inferred without a separate explicit architecture decision.
+`@causal-order/persistence` may independently provide SQLite as one adapter for persistence-owned concerns such as WALs, checkpoints, and component state. The two packages may therefore both use SQLite, but they own separate data, schemas, lifecycles, and APIs. A persistence SQLite adapter does not absorb the monitor reservoir, and consolidation is not part of the released architecture without a separate explicit architecture decision.
 
-The planned cross-package recovery contract is not implemented by the current monitor and is not part of v0.3.x. Until that integration milestone, `SQLiteReservoir` remains the standalone monitor's sole recovery authority. A future persistence integration must first settle the shared recovery identity, add any required monitor schema support, and implement deterministic cross-store reconciliation before it can ship.
+A cross-package recovery contract is not implemented by the current monitor and is not part of v0.3.x. `SQLiteReservoir` remains the standalone monitor's sole recovery authority. Any persistence integration requires a settled shared recovery identity, required monitor schema support, and deterministic cross-store reconciliation as release prerequisites.
 
 It is not meant to be:
 
@@ -216,7 +218,7 @@ Ingress HTTP semantics to preserve and document:
 
 ## `v0.1.2` API Tightening
 
-`v0.1.2` made future `/monitor` API tightening safer.
+`v0.1.2` made subsequent `/monitor` API tightening safer.
 
 The purpose of `v0.1.2` was not to remove or broadly deprecate public APIs immediately.
 
@@ -227,7 +229,7 @@ Primary goals were:
 - keep the stable, high-value integration path centered on `MonitorRuntime`, `TransportMonitorAdapter`, config helpers, snapshots, and inspection
 - identify which current root exports already have published subpath migration paths and which do not
 - clarify the difference between low-level runtime replay control and higher-level adapter replay orchestration
-- add export-contract safety so future cleanup does not break existing users abruptly
+- add export-contract safety so subsequent cleanup does not break existing users abruptly
 - document a smaller preferred integration story without treating documentation cleanup alone as safe deprecation proof
 
 Shipped scope:
@@ -240,8 +242,8 @@ Shipped scope:
 - narrow bootstrap guidance so the file/env creator helpers are the primary documented entrypoints and the lower-level config resolution helpers are described as advanced composition tools
 - treat `HealthTracker`, `DeliveryRouter`, `ReplayCoordinator`, `ThrottleController`, and `SQLiteReservoir` as safer later deprecation candidates because published subpath homes already exist
 - do not begin deprecating root-only exports until published migration paths exist for them
-- add a published migration path for harness metadata before considering any future move away from the root entrypoint
-- decide on a published home for `createDefaultMonitorNow` before considering any future root-level deprecation
+- add a published migration path for harness metadata before considering any move away from the root entrypoint
+- decide on a published home for `createDefaultMonitorNow` before considering any root-level deprecation
 - leave metadata-only root exports such as `monitorPackageVersion` and `monitorImplementationStatus` in compatibility status until a safe migration path or later breaking strategy is explicit
 
 Delivered themes:
@@ -249,8 +251,8 @@ Delivered themes:
 - a new user can identify the main monitor integration path without scanning internal building blocks
 - the package has an explicit export-compatibility story instead of relying on assumptions about which APIs are safe to move
 - advanced and low-level APIs are still available where needed, but are clearly labeled as such
-- future deprecations can point to real published migration targets instead of only documentation guidance
-- future internal refactors carry less semver risk because export resolution and compatibility are validated directly
+- subsequent deprecations can point to real published migration targets instead of only documentation guidance
+- subsequent internal refactors carry less semver risk because export resolution and compatibility are validated directly
 
 ## Phase 1 Complete: `v0.1.3` First-wave Low-risk Deprecations
 
@@ -286,13 +288,13 @@ Acceptance results:
 - the first deprecation wave is narrow, non-breaking, and based on real published migration targets
 - users can see the preferred subpath replacement immediately without losing working root imports
 - runtime behavior remains stable while API posture gets stricter
-- future breaking cleanup, if any, can start from a warning phase that was validated directly instead of inferred from documentation alone
+- breaking cleanup after this release, if any, can start from a warning phase that was validated directly instead of inferred from documentation alone
 
 ## Phase 2: Persistence Lifecycle and Upgrade Safety (`v0.2.0`–`v0.2.2`)
 
 Turn the monitor's SQLite format from an implementation detail into a supported upgrade contract.
 
-In this phase, "persistence lifecycle" means the monitor-owned `SQLiteReservoir` lifecycle. It does not refer to integration with the planned `@causal-order/persistence` package.
+In this phase, "persistence lifecycle" means the monitor-owned `SQLiteReservoir` lifecycle. It does not refer to integration with the separate `@causal-order/persistence` package.
 
 `v0.2.0` delivered the schema compatibility foundation:
 
@@ -427,7 +429,7 @@ Status: complete in npm and repository release v0.3.3.
 - README migration guidance moves consumers from the unversioned BigInt inspection surface to the discriminated JSON-safe v1 operator snapshot without removing either API
 - operator and persistence guidance uses only public v1 fields and stable status, action, admission, reason, and boundary meanings
 - no new production defect was found; v0.3.1 and v0.3.2 remain the only implementation corrections after v0.3.0
-- v0.3.3 is the final planned v0.3.x release; later v0.3.x versions are unscheduled backward-compatible maintenance only
+- v0.3.3 is the designated final v0.3.x release; later v0.3.x versions are unscheduled backward-compatible maintenance only
 - peer matrices, broad packed-artifact imports, and full-stack recovery integration remain Phase 5 work for v0.4.0
 
 ## Phase 5: Stack Integration and Correctness Invariants (Completed in `v0.4.0`)
@@ -514,6 +516,15 @@ Phase 7 is complete and published as `v0.6.0`. The release declares transport `^
 
 The published `v0.6.1` release is a backward-compatible Phase 7 maintenance release. It extends public testing metadata and release qualification only; API and semantic freeze remains assigned to `v0.7.0`.
 
+### v0.6.2 Maintenance Release
+
+- align package metadata, lockfile identity, and the exported runtime package version on `0.6.2`
+- identify `v0.6.2` consistently as the current release in the README, changelog, and roadmap
+- retain the complete `v0.6.1` and earlier release history
+- state architectural boundaries and recorded release targets as definitive release records
+
+The published `v0.6.2` release is a backward-compatible Phase 7 maintenance release. It changes release identity and documentation only and preserves the `v0.6.1` runtime, peer dependency, public API, schema, harness metadata, and qualification boundaries.
+
 ## Phase 8: API and Semantic Freeze (Target: `v0.7.0`)
 
 - audit every root export, subpath, adapter result, configuration field, snapshot field, routing mode, reason code, and error type
@@ -566,7 +577,7 @@ Exit criteria:
 Exit criteria:
 
 - the v1 readiness release completes the full validation matrix without unresolved critical defects
-- no breaking public API or persistence redesign is planned for `v1.0.0`
+- the recorded `v1.0.0` contract contains no breaking public API or persistence redesign
 - release evidence is reproducible from documented commands
 
 ## Version 1.0: Stable Causal-order Recovery Contract (Target: `v1.0.0`)
